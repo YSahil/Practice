@@ -1,23 +1,18 @@
-						#INPUT
+#INPUT
 
 amount = int(input("Enter the amount to be paid : "))
 c = int(input("Enter the numbers of unique coin : "))
-
 arr = [0]*c
 coins = []
-
-for i in range(c):
-	print("Enter the value of coin", i+1, ": ")
-	arr[i] = int(input())
-
 def addi(a,n):
 	for i in range(n):
 		coins.append(a)
 
 for i in range(c):
-	print("Enter the number of ", arr[i], "\brs coins : ")
-	n = int(input())
-	addi(arr[i],n)
+	v = int(input("Enter the value of coin " + str(i+1) + " : "))
+	n = int(input("Enter the number of "+ str(v)+ "rs coins : "))
+	addi(v,n)
+
 
 
 
