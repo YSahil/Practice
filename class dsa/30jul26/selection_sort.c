@@ -19,7 +19,7 @@ void printarr(int a[],int len){
 
 int main(void){
 
-	int arr[]={60,51,57,45,43,32,37,40,42,53,52,33,41,19,35,59,39,47};
+	int arr[]={60,51,57,45,43,32,37,40,42,53,52,33,31};
 	int len = sizeof(arr)/sizeof(arr[0]);
 
 	printarr(arr , len);
