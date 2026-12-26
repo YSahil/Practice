@@ -8,7 +8,6 @@ for inst in instructions:
     cycle = 1 if not schedule else max(
         schedule[list(schedule.keys())[-1]][0] + 1, 1
     )
-
     # Find the earliest cycle when EX is available
     if inst == "MUL":
         ex_start = max(cycle + 2, ex_busy_until)
@@ -18,11 +17,8 @@ for inst in instructions:
         ex_busy_until = ex_start + 1
 
     start = ex_start - 2
-    schedule[inst] = [
-        start, start + 1, ex_start,
-        ex_start + (4 if inst == "MUL" else 1)
-    ]
-
+    schedule[inst] = [start, start + 1, ex_start,
+        ex_start + (4 if inst == "MUL" else 1)]
 # Display instruction execution stages
 print("4-Stage Pipeline: IF, ID, EX, WB\n")
 
